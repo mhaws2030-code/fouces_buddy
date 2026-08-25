@@ -27,7 +27,7 @@
         }
         @media (prefers-color-scheme: dark) {
             :root {
-                --bg: #15131F;
+                --bg: #040406;
                 --bg-soft: #1B1827;
                 --surface: #1E1B2E;
                 --border: #2C2840;
@@ -369,7 +369,11 @@
     <!-- ═══ Delete Account ═══ -->
     <div class="container" id="view-delete" style="display:none">
         <div class="layout">
-            <main class="doc" id="delete-doc" style="grid-column: 1 / -1;"></main>
+            <aside class="toc">
+                <div class="toc-title" id="toc-title-del"></div>
+                <ol id="toc-list-del"></ol>
+            </aside>
+            <main class="doc" id="delete-doc"></main>
         </div>
     </div>
 
@@ -685,36 +689,56 @@
         }
 
         // ═══════════════════════════════════════════════════════
-        //  Render — delete
+        //  Render — delete (same document layout as privacy)
         // ═══════════════════════════════════════════════════════
         function renderDelete() {
             document.getElementById('ph-overline').textContent = t('overlineDelete');
             document.getElementById('ph-title').textContent = t('navDelete');
             document.getElementById('ph-meta').textContent = t('effective') + LAST_UPDATED[lang];
+            document.getElementById('toc-title-del').textContent = t('tocTitle');
 
-            var html = '';
+            var sections = [
+                {
+                    h: t('delStepsH'),
+                    html: '<p>' + t('delIntro') + '</p>' +
+                        '<ol class="steps-list">' +
+                        t('delSteps').map(function (s) { return '<li><span>' + s + '</span></li>'; }).join('') +
+                        '</ol>' +
+                        '<div class="callout warn">' + t('del30d') + '</div>'
+                },
+                {
+                    h: t('delWhatH'),
+                    html: '<ul class="data-list">' +
+                        t('delWhat').map(function (item) {
+                            return '<li>' + ICONS.removed + '<span>' + item + '</span></li>';
+                        }).join('') +
+                        '<li>' + ICONS.removed + '<span>' + t('delWhatExtra') + '</span></li>' +
+                        '</ul>'
+                },
+                {
+                    h: t('delKeptH'),
+                    html: '<ul class="data-list"><li>' + ICONS.kept + '<span>' + t('delKept') + '</span></li></ul>'
+                },
+                {
+                    h: t('delNoappH'),
+                    html: '<p>' + t('delNoappP') + '</p>' +
+                        '<div class="contact-strip">' + ICONS.mail +
+                        '<div><a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a></div></div>'
+                }
+            ];
 
-            html += '<section><p>' + t('delIntro') + '</p></section>';
+            var doc = document.getElementById('delete-doc');
+            var toc = document.getElementById('toc-list-del');
+            doc.innerHTML = '';
+            toc.innerHTML = '';
 
-            html += '<section><h2>' + t('delStepsH') + '</h2><ol class="steps-list">';
-            t('delSteps').forEach(function (s) { html += '<li><span>' + s + '</span></li>'; });
-            html += '</ol><div class="callout warn">' + t('del30d') + '</div></section>';
-
-            html += '<section><h2>' + t('delWhatH') + '</h2><ul class="data-list">';
-            t('delWhat').forEach(function (item) {
-                html += '<li>' + ICONS.removed + '<span>' + item + '</span></li>';
+            sections.forEach(function (sec) {
+                var id = slug(sec.h);
+                doc.insertAdjacentHTML('beforeend',
+                    '<section id="' + id + '"><h2>' + sec.h + '</h2>' + sec.html + '</section>');
+                toc.insertAdjacentHTML('beforeend',
+                    '<li><a href="#' + id + '">' + sec.h + '</a></li>');
             });
-            html += '<li>' + ICONS.removed + '<span>' + t('delWhatExtra') + '</span></li>';
-            html += '</ul></section>';
-
-            html += '<section><h2>' + t('delKeptH') + '</h2>' +
-                '<ul class="data-list"><li>' + ICONS.kept + '<span>' + t('delKept') + '</span></li></ul></section>';
-
-            html += '<section><h2>' + t('delNoappH') + '</h2><p>' + t('delNoappP') + '</p>' +
-                '<div class="contact-strip">' + ICONS.mail +
-                '<div><a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a></div></div></section>';
-
-            document.getElementById('delete-doc').innerHTML = html;
         }
 
         // ═══════════════════════════════════════════════════════
