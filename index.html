@@ -3,297 +3,410 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Focus Buddy — Privacy Policy & Account Deletion</title>
+    <title>Focus Buddy — Privacy Policy</title>
     <meta name="description" content="Focus Buddy privacy policy and account deletion.">
     <style>
-        /* ── Focus Buddy app theme ──
-           seed indigo #6C5CE7 · amber #FFB020
-           dark bg #15131F · light bg #F7F6FB */
+        /* ═══ Focus Buddy design tokens ═══ */
         :root {
-            --bg: #F7F6FB;
-            --card: #FFFFFF;
-            --border: #E5E1F4;
-            --text: #2B2740;
-            --muted: #6F6A8A;
+            --bg: #FFFFFF;
+            --bg-soft: #F7F6FB;
+            --surface: #FFFFFF;
+            --border: #E7E4F2;
+            --text: #211D33;
+            --text-2: #4A4560;
+            --muted: #837D9C;
             --primary: #6C5CE7;
-            --link: #5A4BD4;
-            --amber: #E8960A;
-            --danger: #DC2626;
-            --soft: rgba(108, 92, 231, 0.08);
-            --soft-border: rgba(108, 92, 231, 0.25);
-            --danger-soft: rgba(220, 38, 38, 0.08);
-            --shadow: 0 10px 30px rgba(43, 39, 64, 0.08);
+            --primary-strong: #5646D6;
+            --amber: #B97A00;
+            --danger: #C0392B;
+            --callout-bg: #F5F3FE;
+            --callout-border: #DDD6FA;
+            --warn-bg: #FDF6EC;
+            --warn-border: #F2DDB8;
+            --header-bg: rgba(255, 255, 255, 0.85);
         }
         @media (prefers-color-scheme: dark) {
             :root {
                 --bg: #15131F;
-                --card: #1E1B2E;
-                --border: #2E2A42;
-                --text: #F7F6FB;
-                --muted: #A49DC6;
-                --link: #9D8FFF;
+                --bg-soft: #1B1827;
+                --surface: #1E1B2E;
+                --border: #2C2840;
+                --text: #F2F0FA;
+                --text-2: #C9C4DC;
+                --muted: #948DB4;
+                --primary: #8F7FF0;
+                --primary-strong: #A99DFF;
                 --amber: #FFB020;
-                --danger: #F87171;
-                --soft: rgba(108, 92, 231, 0.16);
-                --soft-border: rgba(108, 92, 231, 0.4);
-                --danger-soft: rgba(239, 68, 68, 0.12);
-                --shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+                --danger: #F0857A;
+                --callout-bg: #221E36;
+                --callout-border: #3A3457;
+                --warn-bg: #2A2318;
+                --warn-border: #4A3D22;
+                --header-bg: rgba(21, 19, 31, 0.85);
             }
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Kufi Arabic', Tahoma, sans-serif;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Kufi Arabic", Tahoma, sans-serif;
             background: var(--bg);
             color: var(--text);
-            min-height: 100vh;
-            padding: 24px 16px 60px;
-            line-height: 1.7;
+            line-height: 1.75;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
         }
-        .wrap { max-width: 720px; margin: 0 auto; }
+        a { color: var(--primary); text-decoration: none; }
+        a:hover { color: var(--primary-strong); text-decoration: underline; }
 
-        /* ── Header ── */
-        header {
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+        /* ═══ Header ═══ */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--header-bg);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+        .site-header .container {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            margin-bottom: 28px;
+            height: 64px;
         }
-        .brand { display: flex; align-items: center; gap: 12px; }
-        .brand-icon {
-            width: 44px; height: 44px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #6C5CE7, #8F7FF0);
+        .logo { display: flex; align-items: center; gap: 10px; color: var(--text); }
+        .logo:hover { text-decoration: none; }
+        .logo-mark {
+            width: 32px; height: 32px;
+            border-radius: 9px;
+            background: var(--primary);
+            color: #fff;
             display: flex; align-items: center; justify-content: center;
-            font-size: 24px;
             flex-shrink: 0;
         }
-        .brand-name { font-size: 20px; font-weight: 800; }
+        .logo-mark svg { width: 18px; height: 18px; }
+        .logo-name { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+        .header-nav { display: flex; align-items: center; gap: 4px; }
+        .header-nav a {
+            color: var(--text-2);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 8px;
+        }
+        .header-nav a:hover { background: var(--bg-soft); text-decoration: none; color: var(--text); }
+        .header-nav a.active { color: var(--primary); font-weight: 600; }
         .lang-switch {
             display: flex;
-            background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 8px;
             overflow: hidden;
+            margin-inline-start: 10px;
         }
         .lang-switch button {
             background: transparent;
             border: none;
             color: var(--muted);
-            padding: 8px 16px;
-            font-size: 14px;
+            padding: 6px 12px;
+            font-size: 13px;
             font-weight: 600;
             cursor: pointer;
             font-family: inherit;
         }
         .lang-switch button.active { background: var(--primary); color: #fff; }
 
-        /* ── Tabs ── */
-        .tabs { display: flex; gap: 8px; margin-bottom: 24px; }
-        .tabs a {
-            flex: 1;
-            text-align: center;
-            text-decoration: none;
-            color: var(--muted);
-            background: var(--card);
-            border: 1px solid var(--border);
-            padding: 12px;
-            border-radius: 16px;
-            font-size: 14px;
-            font-weight: 600;
-        }
-        .tabs a.active { background: var(--primary); border-color: var(--primary); color: #fff; }
-
-        /* ── Cards / content ── */
-        .card {
-            background: var(--card);
-            border-radius: 22px;
-            padding: 32px 24px;
-            margin-bottom: 20px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-        h1 { font-size: 26px; font-weight: 800; margin-bottom: 6px; }
-        h2 {
-            font-size: 17px;
+        /* ═══ Page head ═══ */
+        .page-head { padding: 56px 0 40px; border-bottom: 1px solid var(--border); }
+        .overline {
+            font-size: 12px;
             font-weight: 700;
-            margin: 28px 0 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
             color: var(--primary);
+            margin-bottom: 10px;
         }
-        h2:first-of-type { margin-top: 20px; }
-        p, li { font-size: 15px; color: var(--muted); }
-        .muted { color: var(--muted); font-size: 13px; }
-        ul { padding-inline-start: 22px; margin: 8px 0; }
-        li { margin-bottom: 6px; }
-        strong { color: var(--text); }
-        a.link { color: var(--link); font-weight: 600; }
+        .page-head h1 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .page-meta {
+            margin-top: 12px;
+            font-size: 14px;
+            color: var(--muted);
+        }
 
-        /* ── Steps (delete from app) ── */
-        .steps { list-style: none; margin: 14px 0 4px; }
-        .steps li {
+        /* ═══ Document layout ═══ */
+        .layout {
+            display: grid;
+            grid-template-columns: 250px minmax(0, 1fr);
+            gap: 64px;
+            padding: 48px 0 80px;
+        }
+        .toc { position: sticky; top: 96px; align-self: start; }
+        .toc-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+        .toc ol { list-style: none; }
+        .toc a {
+            display: block;
+            padding: 6px 0;
+            font-size: 14px;
+            color: var(--muted);
+            border-inline-start: 2px solid transparent;
+            padding-inline-start: 14px;
+            margin-inline-start: -16px;
+        }
+        .toc a:hover { color: var(--primary); text-decoration: none; }
+
+        .doc { max-width: 700px; }
+        .doc section {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .doc section:first-child { padding-top: 0; }
+        .doc section:last-child { border-bottom: none; }
+        .doc h2 {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            margin-bottom: 12px;
+        }
+        .doc p { color: var(--text-2); margin-bottom: 12px; }
+        .doc p:last-child { margin-bottom: 0; }
+        .doc ul { margin: 4px 0 12px; padding-inline-start: 24px; color: var(--text-2); }
+        .doc li { margin-bottom: 8px; }
+        .doc li:last-child { margin-bottom: 0; }
+        .doc strong { color: var(--text); font-weight: 600; }
+
+        /* ═══ Callouts ═══ */
+        .callout {
+            background: var(--callout-bg);
+            border: 1px solid var(--callout-border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin: 16px 0;
+            font-size: 15px;
+            color: var(--text-2);
+        }
+        .callout.warn {
+            background: var(--warn-bg);
+            border-color: var(--warn-border);
+            color: var(--amber);
+            font-weight: 500;
+        }
+        .callout strong { color: var(--text); }
+        .callout.warn strong { color: var(--amber); }
+
+        /* ═══ Delete page ═══ */
+        .steps-list { list-style: none; counter-reset: step; margin: 20px 0; }
+        .steps-list li {
+            counter-increment: step;
+            display: flex;
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-2);
+        }
+        .steps-list li:last-child { border-bottom: none; }
+        .steps-list li::before {
+            content: counter(step);
+            width: 28px; height: 28px;
+            border-radius: 8px;
+            background: var(--callout-bg);
+            border: 1px solid var(--callout-border);
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .steps-list strong { color: var(--text); }
+
+        .data-list { list-style: none; margin: 8px 0 16px; }
+        .data-list li {
+            display: flex;
+            gap: 12px;
+            align-items: baseline;
+            padding: 9px 0;
+            color: var(--text-2);
+            border-bottom: 1px dashed var(--border);
+        }
+        .data-list li:last-child { border-bottom: none; }
+        .data-list .icon { flex-shrink: 0; width: 18px; height: 18px; position: relative; top: 3px; }
+        .icon-removed { color: var(--danger); }
+        .icon-kept { color: var(--primary); }
+
+        .contact-strip {
             display: flex;
             align-items: center;
             gap: 14px;
-            background: var(--soft);
-            border: 1px solid var(--soft-border);
-            border-radius: 16px;
-            padding: 13px 16px;
-            margin-bottom: 10px;
-            color: var(--text);
-            font-size: 15px;
-            font-weight: 600;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 16px;
         }
-        .step-num {
-            width: 30px; height: 30px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #6C5CE7, #8F7FF0);
-            color: #fff;
-            display: flex; align-items: center; justify-content: center;
-            font-size: 14px;
-            font-weight: 800;
-            flex-shrink: 0;
-        }
+        .contact-strip svg { width: 20px; height: 20px; color: var(--primary); flex-shrink: 0; }
+        .contact-strip div { font-size: 15px; color: var(--text-2); }
 
-        /* ── Notice boxes ── */
-        .notice {
-            border-radius: 16px;
-            padding: 16px 18px;
-            font-size: 14px;
-            margin-top: 18px;
+        /* ═══ Footer ═══ */
+        .site-footer {
+            border-top: 1px solid var(--border);
+            background: var(--bg-soft);
+            padding: 48px 0 32px;
         }
-        .notice.info { background: var(--soft); border: 1px solid var(--soft-border); color: var(--text); }
-        .notice.warn { background: var(--danger-soft); border: 1px solid rgba(220, 38, 38, 0.3); color: var(--danger); font-weight: 600; }
-        .notice.amber { background: rgba(255, 176, 32, 0.1); border: 1px solid rgba(255, 176, 32, 0.35); color: var(--amber); font-weight: 600; }
-
-        footer {
-            text-align: center;
-            margin-top: 36px;
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--border);
+        }
+        .footer-brand p {
+            font-size: 14px;
             color: var(--muted);
-            font-size: 13px;
+            margin-top: 12px;
+            max-width: 280px;
         }
-        footer a { color: var(--link); }
+        .footer-col h4 {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            margin-bottom: 14px;
+        }
+        .footer-col a, .footer-col span {
+            display: block;
+            font-size: 14px;
+            color: var(--text-2);
+            padding: 4px 0;
+        }
+        .footer-col a:hover { color: var(--primary); text-decoration: none; }
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 24px;
+            font-size: 13px;
+            color: var(--muted);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
 
-        @media (max-width: 480px) {
-            .card { padding: 24px 18px; }
-            h1 { font-size: 22px; }
+        /* ═══ RTL ═══ */
+        [dir="rtl"] .toc a { margin-inline-start: -16px; }
+
+        /* ═══ Responsive ═══ */
+        @media (max-width: 900px) {
+            .layout { grid-template-columns: 1fr; gap: 0; }
+            .toc { display: none; }
+            .page-head { padding: 40px 0 32px; }
+            .page-head h1 { font-size: 28px; }
+            .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+            .header-nav a { padding: 8px 10px; }
         }
     </style>
 </head>
 <body>
-    <div class="wrap">
 
-        <header>
-            <div class="brand">
-                <div class="brand-icon">⏱</div>
-                <div class="brand-name">Focus Buddy</div>
-            </div>
-            <div class="lang-switch">
-                <button id="btn-en" onclick="setLang('en')">English</button>
-                <button id="btn-ar" onclick="setLang('ar')">العربية</button>
-            </div>
-        </header>
-
-        <nav class="tabs">
-            <a href="?mod=privacy" id="tab-privacy"></a>
-            <a href="?mod=delete" id="tab-delete"></a>
-        </nav>
-
-        <!-- ═══════════ Privacy Policy View ═══════════ -->
-        <div id="view-privacy" style="display:none">
-            <div class="card">
-                <h1 id="pv-title"></h1>
-                <p class="muted" id="pv-updated"></p>
-
-                <h2 id="pv-intro-h"></h2>
-                <p id="pv-intro-p"></p>
-
-                <h2 id="pv-collect-h"></h2>
-                <p id="pv-collect-p"></p>
-                <ul>
-                    <li id="pv-collect-1"></li>
-                    <li id="pv-collect-2"></li>
-                    <li id="pv-collect-3"></li>
-                    <li id="pv-collect-4"></li>
-                    <li id="pv-collect-5"></li>
-                </ul>
-
-                <h2 id="pv-use-h"></h2>
-                <p id="pv-use-p"></p>
-                <ul>
-                    <li id="pv-use-1"></li>
-                    <li id="pv-use-2"></li>
-                    <li id="pv-use-3"></li>
-                    <li id="pv-use-4"></li>
-                </ul>
-
-                <h2 id="pv-share-h"></h2>
-                <p id="pv-share-p"></p>
-                <ul>
-                    <li id="pv-share-1"></li>
-                    <li id="pv-share-2"></li>
-                </ul>
-
-                <h2 id="pv-perm-h"></h2>
-                <p id="pv-perm-p"></p>
-
-                <h2 id="pv-retention-h"></h2>
-                <p id="pv-retention-p"></p>
-
-                <h2 id="pv-security-h"></h2>
-                <p id="pv-security-p"></p>
-
-                <h2 id="pv-children-h"></h2>
-                <p id="pv-children-p"></p>
-
-                <h2 id="pv-rights-h"></h2>
-                <p id="pv-rights-p"></p>
-
-                <h2 id="pv-changes-h"></h2>
-                <p id="pv-changes-p"></p>
-
-                <h2 id="pv-contact-h"></h2>
-                <p id="pv-contact-p"></p>
-            </div>
+    <!-- ═══ Header ═══ -->
+    <header class="site-header">
+        <div class="container">
+            <a class="logo" href="?mod=privacy">
+                <span class="logo-mark">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <circle cx="12" cy="13.5" r="7"/>
+                        <path d="M12 10.5v3l2 2"/>
+                        <path d="M10 2h4"/>
+                        <path d="M12 2v4"/>
+                    </svg>
+                </span>
+                <span class="logo-name">Focus Buddy</span>
+            </a>
+            <nav class="header-nav">
+                <a href="?mod=privacy" id="nav-privacy"></a>
+                <a href="?mod=delete" id="nav-delete"></a>
+                <div class="lang-switch">
+                    <button id="btn-en" onclick="setLang('en')">EN</button>
+                    <button id="btn-ar" onclick="setLang('ar')">عربي</button>
+                </div>
+            </nav>
         </div>
+    </header>
 
-        <!-- ═══════════ Delete Account View ═══════════ -->
-        <div id="view-delete" style="display:none">
-            <div class="card">
-                <h1 id="del-title"></h1>
-                <p id="del-intro" style="margin-top:8px"></p>
-
-                <h2 id="del-steps-h"></h2>
-                <ol class="steps">
-                    <li><span class="step-num">1</span><span id="del-step-1"></span></li>
-                    <li><span class="step-num">2</span><span id="del-step-2"></span></li>
-                    <li><span class="step-num">3</span><span id="del-step-3"></span></li>
-                </ol>
-
-                <div class="notice amber" id="del-30d"></div>
-
-                <h2 id="del-what-h"></h2>
-                <ul>
-                    <li id="del-what-1"></li>
-                    <li id="del-what-2"></li>
-                    <li id="del-what-3"></li>
-                    <li id="del-what-4"></li>
-                </ul>
-
-                <h2 id="del-kept-h"></h2>
-                <p id="del-kept-p"></p>
-
-                <h2 id="del-noapp-h"></h2>
-                <p id="del-noapp-p"></p>
-            </div>
+    <!-- ═══ Page head ═══ -->
+    <div class="container">
+        <div class="page-head">
+            <div class="overline" id="ph-overline"></div>
+            <h1 id="ph-title"></h1>
+            <div class="page-meta" id="ph-meta"></div>
         </div>
-
-        <footer>
-            <span id="ft-links"></span>
-            ·
-            <span id="ft-copy"></span>
-        </footer>
     </div>
+
+    <!-- ═══ Privacy Policy ═══ -->
+    <div class="container" id="view-privacy" style="display:none">
+        <div class="layout">
+            <aside class="toc">
+                <div class="toc-title" id="toc-title"></div>
+                <ol id="toc-list"></ol>
+            </aside>
+            <main class="doc" id="privacy-doc"></main>
+        </div>
+    </div>
+
+    <!-- ═══ Delete Account ═══ -->
+    <div class="container" id="view-delete" style="display:none">
+        <div class="layout">
+            <main class="doc" id="delete-doc" style="grid-column: 1 / -1;"></main>
+        </div>
+    </div>
+
+    <!-- ═══ Footer ═══ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="logo" href="?mod=privacy">
+                        <span class="logo-mark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <circle cx="12" cy="13.5" r="7"/>
+                                <path d="M12 10.5v3l2 2"/>
+                                <path d="M10 2h4"/>
+                                <path d="M12 2v4"/>
+                            </svg>
+                        </span>
+                        <span class="logo-name">Focus Buddy</span>
+                    </a>
+                    <p id="ft-tagline"></p>
+                </div>
+                <div class="footer-col">
+                    <h4 id="ft-legal-h"></h4>
+                    <a href="?mod=privacy" id="ft-privacy"></a>
+                    <a href="?mod=delete" id="ft-delete"></a>
+                </div>
+                <div class="footer-col">
+                    <h4 id="ft-contact-h"></h4>
+                    <a id="ft-email"></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span id="ft-copy"></span>
+                <span id="ft-rights"></span>
+            </div>
+        </div>
+    </footer>
 
     <script>
         // ═══════════════════════════════════════════════════════
@@ -302,161 +415,217 @@
         var CONTACT_EMAIL = 'support@dubaisky.site';
         var LAST_UPDATED = { en: 'August 25, 2026', ar: '٢٥ أغسطس ٢٠٢٦' };
 
+        var ICONS = {
+            removed: '<svg class="icon icon-removed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>',
+            kept: '<svg class="icon icon-kept" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg>',
+            mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>'
+        };
+
         // ═══════════════════════════════════════════════════════
-        //  i18n
+        //  i18n — content
         // ═══════════════════════════════════════════════════════
         var I18N = {
             en: {
-                tabPrivacy: 'Privacy Policy',
-                tabDelete: 'Delete Account',
+                overlinePrivacy: 'Legal',
+                overlineDelete: 'Account',
+                navPrivacy: 'Privacy Policy',
+                navDelete: 'Delete Account',
+                tocTitle: 'On this page',
+                effective: 'Effective date: ',
 
-                pvTitle: 'Privacy Policy',
-                updated: 'Last updated: ',
-                pvIntroH: '1. Introduction',
-                pvIntroP: 'Focus Buddy ("we", "us") is a Pomodoro focus app with virtual companions, ' +
-                    'developed by the Focus Buddy team. This policy explains what data we collect, ' +
-                    'why we collect it, and how you can control it. By using Focus Buddy you agree ' +
-                    'to this policy.',
-                pvCollectH: '2. Data We Collect',
-                pvCollectP: 'We collect the minimum data needed to run the app:',
-                pvCollect1: '<strong>Account data:</strong> username, email address, and a securely hashed password.',
-                pvCollect2: '<strong>App activity:</strong> focus sessions (duration, completion status), statistics, coins, XP, level, and owned companions.',
-                pvCollect3: '<strong>Payment data:</strong> handled entirely by Stripe. We never see or store your full card details; we only store your subscription status and purchase records.',
-                pvCollect4: '<strong>Preferences:</strong> your preferred language (Arabic or English).',
-                pvCollect5: '<strong>Device data:</strong> basic information required to deliver local notifications on your device.',
-                pvUseH: '3. How We Use Your Data',
-                pvUseP: 'We use your data only to:',
-                pvUse1: 'Create and manage your account and sign you in.',
-                pvUse2: 'Sync your focus sessions, statistics, coins, and companions across devices.',
-                pvUse3: 'Process subscriptions and coin-pack purchases through Stripe.',
-                pvUse4: 'Send you local notifications about your focus sessions (with your permission).',
-                pvShareH: '4. Data Sharing',
-                pvShareP: 'We do not sell your personal data. We share it only with:',
-                pvShare1: '<strong>Stripe</strong> — payment processing (card data goes directly to Stripe and is subject to Stripe\u2019s privacy policy).',
-                pvShare2: '<strong>Hosting provider</strong> — our servers and database are hosted by a third-party infrastructure provider.',
-                pvPermH: '5. Permissions',
-                pvPermP: 'The app requests the notifications permission so it can alert you when a focus ' +
-                    'session ends. This is optional and can be revoked at any time from your device settings.',
-                pvRetentionH: '6. Data Retention & Deletion',
-                pvRetentionP: 'We keep your data while your account is active. When you request account ' +
-                    'deletion, the account is scheduled for deletion immediately and permanently removed ' +
-                    'after <strong>30 days</strong>. Signing back in during that window cancels the deletion. ' +
-                    'Payment records may be retained where required by law or for legitimate business purposes.',
-                pvSecurityH: '7. Security',
-                pvSecurityP: 'Passwords are stored hashed and never in plain text. All traffic between the app ' +
-                    'and our servers is encrypted (HTTPS), and API access uses short-lived JWT tokens.',
-                pvChildrenH: '8. Children\u2019s Privacy',
-                pvChildrenP: 'Focus Buddy is not directed at children under 13. We do not knowingly collect ' +
-                    'personal data from children. If you believe a child has created an account, contact us ' +
-                    'and we will delete it.',
-                pvRightsH: '9. Your Rights',
-                pvRightsP: 'You may access, correct, or delete your personal data at any time. You can request ' +
-                    'account deletion from within the app (<strong>Settings \u2192 Delete Account</strong>) or by ' +
-                    'contacting us by email.',
-                pvChangesH: '10. Changes to This Policy',
-                pvChangesP: 'We may update this policy from time to time. Material changes will be announced ' +
-                    'in the app or on this page with a new "last updated" date.',
-                pvContactH: '11. Contact Us',
-                pvContactP: 'For any privacy questions or requests, email us at {EMAIL}.',
+                ftTagline: 'A Pomodoro focus app with a virtual companion that keeps you going.',
+                ftLegalH: 'Legal',
+                ftContactH: 'Contact',
+                ftCopy: '© 2026 Focus Buddy.',
+                ftRights: 'All rights reserved.',
 
-                delTitle: 'Delete Account',
-                delIntro: 'For your security, account deletion is requested from inside the Focus Buddy app. ' +
-                    'The account is then scheduled for deletion and permanently removed after 30 days.',
+                /* ── Privacy sections ── */
+                pv: [
+                    {
+                        h: '1. Introduction',
+                        p: ['Focus Buddy ("we", "us") is a Pomodoro focus app with virtual companions, developed by the Focus Buddy team. This policy explains what data we collect, why we collect it, and how you can control it.',
+                            'By using Focus Buddy you agree to this policy.']
+                    },
+                    {
+                        h: '2. Data We Collect',
+                        p: ['We collect the minimum data needed to run the app:'],
+                        list: [
+                            '<strong>Account data</strong> — username, email address, and a securely hashed password.',
+                            '<strong>App activity</strong> — focus sessions (duration, completion status), statistics, coins, XP, level, and owned companions.',
+                            '<strong>Payment data</strong> — handled entirely by Stripe. We never see or store your full card details; we only store your subscription status and purchase records.',
+                            '<strong>Preferences</strong> — your preferred language (Arabic or English).',
+                            '<strong>Device data</strong> — basic information required to deliver local notifications on your device.'
+                        ]
+                    },
+                    {
+                        h: '3. How We Use Your Data',
+                        p: ['We use your data only to:'],
+                        list: [
+                            'Create and manage your account and sign you in.',
+                            'Sync your focus sessions, statistics, coins, and companions across devices.',
+                            'Process subscriptions and coin-pack purchases through Stripe.',
+                            'Send you local notifications about your focus sessions (with your permission).'
+                        ]
+                    },
+                    {
+                        h: '4. Data Sharing',
+                        p: ['We do not sell your personal data. We share it only with:'],
+                        list: [
+                            '<strong>Stripe</strong> — payment processing. Card data goes directly to Stripe and is subject to Stripe\u2019s privacy policy.',
+                            '<strong>Hosting provider</strong> — our servers and database are hosted by a third-party infrastructure provider.'
+                        ]
+                    },
+                    {
+                        h: '5. Permissions',
+                        p: ['The app requests the notifications permission so it can alert you when a focus session ends. This is optional and can be revoked at any time from your device settings.']
+                    },
+                    {
+                        h: '6. Data Retention & Deletion',
+                        p: ['We keep your data while your account is active. When you request account deletion, the account is scheduled for deletion immediately and permanently removed after <strong>30 days</strong>. Signing back in during that window cancels the deletion.',
+                            'Payment records may be retained where required by law or for legitimate business purposes.']
+                    },
+                    {
+                        h: '7. Security',
+                        p: ['Passwords are stored hashed and never in plain text. All traffic between the app and our servers is encrypted (HTTPS), and API access uses short-lived JWT tokens.']
+                    },
+                    {
+                        h: '8. Children\u2019s Privacy',
+                        p: ['Focus Buddy is not directed at children under 13. We do not knowingly collect personal data from children. If you believe a child has created an account, contact us and we will delete it.']
+                    },
+                    {
+                        h: '9. Your Rights',
+                        p: ['You may access, correct, or delete your personal data at any time. You can request account deletion from within the app (<strong>Settings \u2192 Delete Account</strong>) or by contacting us by email.']
+                    },
+                    {
+                        h: '10. Changes to This Policy',
+                        p: ['We may update this policy from time to time. Material changes will be announced in the app or on this page with a new effective date.']
+                    },
+                    {
+                        h: '11. Contact Us',
+                        p: ['For any privacy questions or requests, email us at {EMAIL}.']
+                    }
+                ],
+
+                /* ── Delete page ── */
+                delIntro: 'For your security, account deletion is requested from inside the Focus Buddy app. The account is then scheduled for deletion and permanently removed after 30 days.',
                 delStepsH: 'How to delete your account',
-                delStep1: 'Open the Focus Buddy app and sign in.',
-                delStep2: 'Go to the <strong>Settings</strong> tab.',
-                delStep3: 'Tap <strong>\u201CDelete Account\u201D</strong> and confirm.',
-                del30d: 'Your account is scheduled for deletion immediately and will be permanently ' +
-                    'deleted after <strong>30 days</strong>. Changed your mind? Just sign back in within ' +
-                    '30 days to cancel the deletion.',
-                delWhatH: 'What will be deleted',
-                delWhat1: 'Your account, username, and email address.',
-                delWhat2: 'All focus sessions, statistics, streaks, and history.',
-                delWhat3: 'Your coins, XP, level, and owned companions.',
-                delWhat4: 'Your active subscriptions will be canceled.',
-                delKeptH: 'What we keep',
-                delKeptP: 'Payment and transaction records may be retained for accounting and legal ' +
-                    'compliance. They are never shared or used for any other purpose.',
+                delSteps: [
+                    'Open the <strong>Focus Buddy</strong> app and sign in.',
+                    'Go to the <strong>Settings</strong> tab.',
+                    'Tap <strong>\u201CDelete Account\u201D</strong> and confirm.'
+                ],
+                del30d: '<strong>30-day grace period.</strong> Your account is scheduled for deletion immediately and will be permanently deleted after 30 days. Changed your mind? Just sign back in within 30 days to cancel the deletion.',
+                delWhatH: 'What gets deleted',
+                delWhat: [
+                    'Your account, username, and email address.',
+                    'All focus sessions, statistics, streaks, and history.',
+                    'Your coins, XP, level, and owned companions.'
+                ],
+                delWhatExtra: 'Your active subscriptions will be canceled.',
+                delKeptH: 'What we retain',
+                delKept: 'Payment and transaction records may be retained for accounting and legal compliance. They are never shared or used for any other purpose.',
                 delNoappH: 'Can\u2019t access the app?',
-                delNoappP: 'Email us at {EMAIL} with your username and we will schedule your account ' +
-                    'for deletion.',
-
-                ftLinks: '<a class="link" href="?mod=privacy">Privacy</a> · <a class="link" href="?mod=delete">Delete Account</a>',
-                ftCopy: '© 2026 Focus Buddy. All rights reserved.'
+                delNoappP: 'Email us with your username and we will schedule your account for deletion:'
             },
             ar: {
-                tabPrivacy: 'سياسة الخصوصية',
-                tabDelete: 'حذف الحساب',
+                overlinePrivacy: 'قانوني',
+                overlineDelete: 'الحساب',
+                navPrivacy: 'سياسة الخصوصية',
+                navDelete: 'حذف الحساب',
+                tocTitle: 'في هذه الصفحة',
+                effective: 'تاريخ السريان: ',
 
-                pvTitle: 'سياسة الخصوصية',
-                updated: 'آخر تحديث: ',
-                pvIntroH: '١. مقدمة',
-                pvIntroP: 'فوكس بادي ("نحن") هو تطبيق تركيز بنظام بومودورو مع رفقاء افتراضيين، ' +
-                    'تم تطويره بواسطة فريق Focus Buddy. توضح هذه السياسة البيانات التي نجمعها ' +
-                    'وأسباب جمعها وكيف يمكنك التحكم فيها. باستخدامك التطبيق فأنت توافق على هذه السياسة.',
-                pvCollectH: '٢. البيانات التي نجمعها',
-                pvCollectP: 'نجمع الحد الأدنى من البيانات اللازمة لتشغيل التطبيق:',
-                pvCollect1: '<strong>بيانات الحساب:</strong> اسم المستخدم والبريد الإلكتروني وكلمة مرور مشفَّرة بشكل آمن.',
-                pvCollect2: '<strong>نشاط التطبيق:</strong> جلسات التركيز (المدة وحالة الإكمال)، الإحصائيات، العملات، نقاط الخبرة، المستوى، والرفقاء المملوكين.',
-                pvCollect3: '<strong>بيانات الدفع:</strong> تتم إدارتها بالكامل عبر Stripe. لا نرى ولا نخزّن بيانات بطاقتك كاملة؛ نخزّن فقط حالة الاشتراك وسجلات الشراء.',
-                pvCollect4: '<strong>التفضيلات:</strong> لغتك المفضلة (العربية أو الإنجليزية).',
-                pvCollect5: '<strong>بيانات الجهاز:</strong> معلومات أساسية مطلوبة لإظهار الإشعارات المحلية على جهازك.',
-                pvUseH: '٣. كيف نستخدم بياناتك',
-                pvUseP: 'نستخدم بياناتك فقط من أجل:',
-                pvUse1: 'إنشاء حسابك وإدارته وتسجيل دخولك.',
-                pvUse2: 'مزامنة جلسات التركيز والإحصائيات والعملات والرفقاء عبر أجهزتك.',
-                pvUse3: 'معالجة الاشتراكات وشراء حزم العملات عبر Stripe.',
-                pvUse4: 'إرسال إشعارات محلية عن جلسات التركيز (بعد إذنك).',
-                pvShareH: '٤. مشاركة البيانات',
-                pvShareP: 'نحن لا نبيع بياناتك الشخصية. نشاركها فقط مع:',
-                pvShare1: '<strong>Stripe</strong> — معالجة المدفوعات (بيانات البطاقة تذهب مباشرة إلى Stripe وتخضع لسياسة خصوصية Stripe).',
-                pvShare2: '<strong>مزود الاستضافة</strong> — خوادمنا وقاعدة بياناتنا مستضافة لدى جهة بنية تحتية خارجية.',
-                pvPermH: '٥. الأذونات',
-                pvPermP: 'يطلب التطبيق إذن الإشعارات لتنبيهك عند انتهاء جلسة التركيز. هذا الإذن اختياري ' +
-                    'ويمكن إلغاؤه في أي وقت من إعدادات جهازك.',
-                pvRetentionH: '٦. الاحتفاظ بالبيانات وحذفها',
-                pvRetentionP: 'نحتفظ ببياناتك طوال فترة نشاط حسابك. عند طلب حذف الحساب، يُجدول الحساب ' +
-                    'للحذف فورًا ويُحذف نهائيًا بعد <strong>٣٠ يومًا</strong>. تسجيل الدخول مرة أخرى خلال ' +
-                    'هذه الفترة يُلغي الحذف. قد تُحفظ سجلات الدفع إذا كانت القوانين تقتضي ذلك أو لأغراض ' +
-                    'العمل المشروعة.',
-                pvSecurityH: '٧. الأمان',
-                pvSecurityP: 'تُخزَّن كلمات المرور مشفَّرة (Hash) وليس كنص صريح. جميع البيانات بين التطبيق ' +
-                    'وخوادمنا مشفَّرة (HTTPS)، ويتم الوصول إلى الواجهات البرمجية عبر رموز JWT قصيرة العمر.',
-                pvChildrenH: '٨. خصوصية الأطفال',
-                pvChildrenP: 'فوكس بادي غير موجه للأطفال دون ١٣ عامًا. لا نجمع عن علم بيانات شخصية من ' +
-                    'الأطفال. إذا كنت تعتقد أن طفلًا أنشأ حسابًا، فتواصل معنا وسنحذفه.',
-                pvRightsH: '٩. حقوقك',
-                pvRightsP: 'يمكنك الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها في أي وقت. يمكنك طلب ' +
-                    'حذف الحساب من داخل التطبيق (<strong>الإعدادات ← حذف الحساب</strong>) أو عبر التواصل ' +
-                    'معنا بالبريد الإلكتروني.',
-                pvChangesH: '١٠. التغييرات على هذه السياسة',
-                pvChangesP: 'قد نقوم بتحديث هذه السياسة من وقت لآخر. سيتم الإعلان عن التغييرات الجوهرية ' +
-                    'داخل التطبيق أو على هذه الصفحة مع تحديث تاريخ "آخر تحديث".',
-                pvContactH: '١١. تواصل معنا',
-                pvContactP: 'لأي أسئلة أو طلبات تتعلق بالخصوصية، راسلنا على {EMAIL}.',
+                ftTagline: 'تطبيق تركيز بنظام بومودورو مع رفيق افتراضي يشجعك على الاستمرار.',
+                ftLegalH: 'قانوني',
+                ftContactH: 'تواصل',
+                ftCopy: '© ٢٠٢٦ فوكس بادي.',
+                ftRights: 'جميع الحقوق محفوظة.',
 
-                delTitle: 'حذف الحساب',
-                delIntro: 'لأمانك، يتم طلب حذف الحساب من داخل تطبيق فوكس بادي. يُجدول الحساب للحذف ' +
-                    'ويُحذف نهائيًا بعد ٣٠ يومًا.',
+                pv: [
+                    {
+                        h: '١. مقدمة',
+                        p: ['فوكس بادي ("نحن") هو تطبيق تركيز بنظام بومودورو مع رفقاء افتراضيين، تم تطويره بواسطة فريق Focus Buddy. توضح هذه السياسة البيانات التي نجمعها وأسباب جمعها وكيف يمكنك التحكم فيها.',
+                            'باستخدامك التطبيق فأنت توافق على هذه السياسة.']
+                    },
+                    {
+                        h: '٢. البيانات التي نجمعها',
+                        p: ['نجمع الحد الأدنى من البيانات اللازمة لتشغيل التطبيق:'],
+                        list: [
+                            '<strong>بيانات الحساب</strong> — اسم المستخدم والبريد الإلكتروني وكلمة مرور مشفَّرة بشكل آمن.',
+                            '<strong>نشاط التطبيق</strong> — جلسات التركيز (المدة وحالة الإكمال)، الإحصائيات، العملات، نقاط الخبرة، المستوى، والرفقاء المملوكين.',
+                            '<strong>بيانات الدفع</strong> — تتم إدارتها بالكامل عبر Stripe. لا نرى ولا نخزّن بيانات بطاقتك كاملة؛ نخزّن فقط حالة الاشتراك وسجلات الشراء.',
+                            '<strong>التفضيلات</strong> — لغتك المفضلة (العربية أو الإنجليزية).',
+                            '<strong>بيانات الجهاز</strong> — معلومات أساسية مطلوبة لإظهار الإشعارات المحلية على جهازك.'
+                        ]
+                    },
+                    {
+                        h: '٣. كيف نستخدم بياناتك',
+                        p: ['نستخدم بياناتك فقط من أجل:'],
+                        list: [
+                            'إنشاء حسابك وإدارته وتسجيل دخولك.',
+                            'مزامنة جلسات التركيز والإحصائيات والعملات والرفقاء عبر أجهزتك.',
+                            'معالجة الاشتراكات وشراء حزم العملات عبر Stripe.',
+                            'إرسال إشعارات محلية عن جلسات التركيز (بعد إذنك).'
+                        ]
+                    },
+                    {
+                        h: '٤. مشاركة البيانات',
+                        p: ['نحن لا نبيع بياناتك الشخصية. نشاركها فقط مع:'],
+                        list: [
+                            '<strong>Stripe</strong> — معالجة المدفوعات. بيانات البطاقة تذهب مباشرة إلى Stripe وتخضع لسياسة خصوصية Stripe.',
+                            '<strong>مزود الاستضافة</strong> — خوادمنا وقاعدة بياناتنا مستضافة لدى جهة بنية تحتية خارجية.'
+                        ]
+                    },
+                    {
+                        h: '٥. الأذونات',
+                        p: ['يطلب التطبيق إذن الإشعارات لتنبيهك عند انتهاء جلسة التركيز. هذا الإذن اختياري ويمكن إلغاؤه في أي وقت من إعدادات جهازك.']
+                    },
+                    {
+                        h: '٦. الاحتفاظ بالبيانات وحذفها',
+                        p: ['نحتفظ ببياناتك طوال فترة نشاط حسابك. عند طلب حذف الحساب، يُجدول الحساب للحذف فورًا ويُحذف نهائيًا بعد <strong>٣٠ يومًا</strong>. تسجيل الدخول مرة أخرى خلال هذه الفترة يُلغي الحذف.',
+                            'قد تُحفظ سجلات الدفع إذا كانت القوانين تقتضي ذلك أو لأغراض العمل المشروعة.']
+                    },
+                    {
+                        h: '٧. الأمان',
+                        p: ['تُخزَّن كلمات المرور مشفَّرة (Hash) وليس كنص صريح. جميع البيانات بين التطبيق وخوادمنا مشفَّرة (HTTPS)، ويتم الوصول إلى الواجهات البرمجية عبر رموز JWT قصيرة العمر.']
+                    },
+                    {
+                        h: '٨. خصوصية الأطفال',
+                        p: ['فوكس بادي غير موجه للأطفال دون ١٣ عامًا. لا نجمع عن علم بيانات شخصية من الأطفال. إذا كنت تعتقد أن طفلًا أنشأ حسابًا، فتواصل معنا وسنحذفه.']
+                    },
+                    {
+                        h: '٩. حقوقك',
+                        p: ['يمكنك الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها في أي وقت. يمكنك طلب حذف الحساب من داخل التطبيق (<strong>الإعدادات ← حذف الحساب</strong>) أو عبر التواصل معنا بالبريد الإلكتروني.']
+                    },
+                    {
+                        h: '١٠. التغييرات على هذه السياسة',
+                        p: ['قد نقوم بتحديث هذه السياسة من وقت لآخر. سيتم الإعلان عن التغييرات الجوهرية داخل التطبيق أو على هذه الصفحة مع تحديث تاريخ السريان.']
+                    },
+                    {
+                        h: '١١. تواصل معنا',
+                        p: ['لأي أسئلة أو طلبات تتعلق بالخصوصية، راسلنا على {EMAIL}.']
+                    }
+                ],
+
+                delIntro: 'لأمانك، يتم طلب حذف الحساب من داخل تطبيق فوكس بادي. يُجدول الحساب للحذف ويُحذف نهائيًا بعد ٣٠ يومًا.',
                 delStepsH: 'كيف تحذف حسابك',
-                delStep1: 'افتح تطبيق فوكس بادي وسجّل الدخول.',
-                delStep2: 'انتقل إلى تبويب <strong>الإعدادات</strong>.',
-                delStep3: 'اضغط <strong>\u201Cحذف الحساب\u201D</strong> ثم أكّد.',
-                del30d: 'يُجدول حسابك للحذف فورًا وسيُحذف نهائيًا بعد <strong>٣٠ يومًا</strong>. ' +
-                    'غيّرت رأيك؟ سجّل الدخول مرة أخرى خلال ٣٠ يومًا لإلغاء الحذف.',
-                delWhatH: 'ما سيتم حذفه',
-                delWhat1: 'حسابك واسم المستخدم وبريدك الإلكتروني.',
-                delWhat2: 'جميع جلسات التركيز والإحصائيات والسلاسل الزمنية والسجل.',
-                delWhat3: 'عملاتك ونقاط خبرتك ومستواك ورفقاءك المملوكين.',
-                delWhat4: 'سيتم إلغاء اشتراكاتك النشطة.',
+                delSteps: [
+                    'افتح تطبيق <strong>فوكس بادي</strong> وسجّل الدخول.',
+                    'انتقل إلى تبويب <strong>الإعدادات</strong>.',
+                    'اضغط <strong>\u201Cحذف الحساب\u201D</strong> ثم أكّد.'
+                ],
+                del30d: '<strong>فترة سماح ٣٠ يومًا.</strong> يُجدول حسابك للحذف فورًا وسيُحذف نهائيًا بعد ٣٠ يومًا. غيّرت رأيك؟ سجّل الدخول مرة أخرى خلال ٣٠ يومًا لإلغاء الحذف.',
+                delWhatH: 'ما يتم حذفه',
+                delWhat: [
+                    'حسابك واسم المستخدم وبريدك الإلكتروني.',
+                    'جميع جلسات التركيز والإحصائيات والسلاسل الزمنية والسجل.',
+                    'عملاتك ونقاط خبرتك ومستواك ورفقاءك المملوكين.'
+                ],
+                delWhatExtra: 'سيتم إلغاء اشتراكاتك النشطة.',
                 delKeptH: 'ما نحتفظ به',
-                delKeptP: 'قد تُحفظ سجلات الدفع والمعاملات لأغراض المحاسبة والامتثال القانوني. ' +
-                    'لا تتم مشاركتها أو استخدامها لأي غرض آخر أبدًا.',
+                delKept: 'قد تُحفظ سجلات الدفع والمعاملات لأغراض المحاسبة والامتثال القانوني. لا تتم مشاركتها أو استخدامها لأي غرض آخر أبدًا.',
                 delNoappH: 'لا تستطيع الوصول إلى التطبيق؟',
-                delNoappP: 'راسلنا على {EMAIL} مع ذكر اسم المستخدم وسنجدول حسابك للحذف.',
-
-                ftLinks: '<a class="link" href="?mod=privacy">الخصوصية</a> · <a class="link" href="?mod=delete">حذف الحساب</a>',
-                ftCopy: '© ٢٠٢٦ فوكس بادي. جميع الحقوق محفوظة.'
+                delNoappP: 'راسلنا مع ذكر اسم المستخدم وسنجدول حسابك للحذف:'
             }
         };
 
@@ -469,13 +638,117 @@
         if (mod !== 'delete' && mod !== 'privacy') mod = 'privacy';
 
         // ═══════════════════════════════════════════════════════
-        //  Render
+        //  Helpers
         // ═══════════════════════════════════════════════════════
         function t(key) { return I18N[lang][key]; }
 
         function withEmail(str) {
             return str.replace('{EMAIL}',
-                '<a class="link" href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>');
+                '<a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>');
+        }
+
+        function esc(s) {
+            return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function slug(text) {
+            return 'sec-' + text.replace(/[^\u0600-\u06FFa-zA-Z0-9]+/g, '-').slice(0, 40);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  Render — privacy
+        // ═══════════════════════════════════════════════════════
+        function renderPrivacy() {
+            document.getElementById('ph-overline').textContent = t('overlinePrivacy');
+            document.getElementById('ph-title').textContent = t('navPrivacy');
+            document.getElementById('ph-meta').textContent = t('effective') + LAST_UPDATED[lang];
+            document.getElementById('toc-title').textContent = t('tocTitle');
+
+            var doc = document.getElementById('privacy-doc');
+            var toc = document.getElementById('toc-list');
+            doc.innerHTML = '';
+            toc.innerHTML = '';
+
+            t('pv').forEach(function (sec) {
+                var id = slug(sec.h);
+                var html = '<section id="' + id + '"><h2>' + sec.h + '</h2>';
+                (sec.p || []).forEach(function (para) {
+                    html += '<p>' + withEmail(para) + '</p>';
+                });
+                if (sec.list) {
+                    html += '<ul>' + sec.list.map(function (li) { return '<li>' + li + '</li>'; }).join('') + '</ul>';
+                }
+                html += '</section>';
+                doc.insertAdjacentHTML('beforeend', html);
+                toc.insertAdjacentHTML('beforeend', '<li><a href="#' + id + '">' + sec.h + '</a></li>');
+            });
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  Render — delete
+        // ═══════════════════════════════════════════════════════
+        function renderDelete() {
+            document.getElementById('ph-overline').textContent = t('overlineDelete');
+            document.getElementById('ph-title').textContent = t('navDelete');
+            document.getElementById('ph-meta').textContent = t('effective') + LAST_UPDATED[lang];
+
+            var html = '';
+
+            html += '<section><p>' + t('delIntro') + '</p></section>';
+
+            html += '<section><h2>' + t('delStepsH') + '</h2><ol class="steps-list">';
+            t('delSteps').forEach(function (s) { html += '<li><span>' + s + '</span></li>'; });
+            html += '</ol><div class="callout warn">' + t('del30d') + '</div></section>';
+
+            html += '<section><h2>' + t('delWhatH') + '</h2><ul class="data-list">';
+            t('delWhat').forEach(function (item) {
+                html += '<li>' + ICONS.removed + '<span>' + item + '</span></li>';
+            });
+            html += '<li>' + ICONS.removed + '<span>' + t('delWhatExtra') + '</span></li>';
+            html += '</ul></section>';
+
+            html += '<section><h2>' + t('delKeptH') + '</h2>' +
+                '<ul class="data-list"><li>' + ICONS.kept + '<span>' + t('delKept') + '</span></li></ul></section>';
+
+            html += '<section><h2>' + t('delNoappH') + '</h2><p>' + t('delNoappP') + '</p>' +
+                '<div class="contact-strip">' + ICONS.mail +
+                '<div><a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a></div></div></section>';
+
+            document.getElementById('delete-doc').innerHTML = html;
+        }
+
+        // ═══════════════════════════════════════════════════════
+        //  Render — shell
+        // ═══════════════════════════════════════════════════════
+        function render() {
+            document.documentElement.lang = lang;
+            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+            document.title = 'Focus Buddy — ' +
+                (mod === 'delete' ? t('navDelete') : t('navPrivacy'));
+
+            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+            document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
+
+            document.getElementById('nav-privacy').textContent = t('navPrivacy');
+            document.getElementById('nav-delete').textContent = t('navDelete');
+            document.getElementById('nav-privacy').classList.toggle('active', mod === 'privacy');
+            document.getElementById('nav-delete').classList.toggle('active', mod === 'delete');
+
+            document.getElementById('view-privacy').style.display = (mod === 'privacy') ? '' : 'none';
+            document.getElementById('view-delete').style.display = (mod === 'delete') ? '' : 'none';
+
+            document.getElementById('ft-tagline').textContent = t('ftTagline');
+            document.getElementById('ft-legal-h').textContent = t('ftLegalH');
+            document.getElementById('ft-contact-h').textContent = t('ftContactH');
+            document.getElementById('ft-privacy').textContent = t('navPrivacy');
+            document.getElementById('ft-delete').textContent = t('navDelete');
+            document.getElementById('ft-email').textContent = CONTACT_EMAIL;
+            document.getElementById('ft-email').href = 'mailto:' + CONTACT_EMAIL;
+            document.getElementById('ft-copy').textContent = t('ftCopy');
+            document.getElementById('ft-rights').textContent = t('ftRights');
+
+            if (mod === 'privacy') renderPrivacy();
+            else renderDelete();
         }
 
         function setLang(l) {
@@ -484,79 +757,6 @@
             render();
         }
 
-        function render() {
-            document.documentElement.lang = lang;
-            document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
-            document.title = 'Focus Buddy — ' +
-                (mod === 'delete' ? t('tabDelete') : t('tabPrivacy'));
-
-            document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-            document.getElementById('btn-ar').classList.toggle('active', lang === 'ar');
-
-            document.getElementById('tab-privacy').textContent = t('tabPrivacy');
-            document.getElementById('tab-delete').textContent = t('tabDelete');
-            document.getElementById('tab-privacy').classList.toggle('active', mod === 'privacy');
-            document.getElementById('tab-delete').classList.toggle('active', mod === 'delete');
-
-            document.getElementById('view-privacy').style.display = (mod === 'privacy') ? '' : 'none';
-            document.getElementById('view-delete').style.display = (mod === 'delete') ? '' : 'none';
-
-            if (mod === 'privacy') renderPrivacy();
-            else renderDelete();
-
-            document.getElementById('ft-links').innerHTML = t('ftLinks');
-            document.getElementById('ft-copy').textContent = t('ftCopy');
-        }
-
-        function renderPrivacy() {
-            var map = {
-                'pvTitle': 'pv-title',
-                'pvIntroH': 'pv-intro-h', 'pvIntroP': 'pv-intro-p',
-                'pvCollectH': 'pv-collect-h', 'pvCollectP': 'pv-collect-p',
-                'pvCollect1': 'pv-collect-1', 'pvCollect2': 'pv-collect-2',
-                'pvCollect3': 'pv-collect-3', 'pvCollect4': 'pv-collect-4',
-                'pvCollect5': 'pv-collect-5',
-                'pvUseH': 'pv-use-h', 'pvUseP': 'pv-use-p',
-                'pvUse1': 'pv-use-1', 'pvUse2': 'pv-use-2',
-                'pvUse3': 'pv-use-3', 'pvUse4': 'pv-use-4',
-                'pvShareH': 'pv-share-h', 'pvShareP': 'pv-share-p',
-                'pvShare1': 'pv-share-1', 'pvShare2': 'pv-share-2',
-                'pvPermH': 'pv-perm-h', 'pvPermP': 'pv-perm-p',
-                'pvRetentionH': 'pv-retention-h', 'pvRetentionP': 'pv-retention-p',
-                'pvSecurityH': 'pv-security-h', 'pvSecurityP': 'pv-security-p',
-                'pvChildrenH': 'pv-children-h', 'pvChildrenP': 'pv-children-p',
-                'pvRightsH': 'pv-rights-h', 'pvRightsP': 'pv-rights-p',
-                'pvChangesH': 'pv-changes-h', 'pvChangesP': 'pv-changes-p',
-                'pvContactH': 'pv-contact-h'
-            };
-            Object.keys(map).forEach(function (k) {
-                var el = document.getElementById(map[k]);
-                if (k === 'pvTitle') el.textContent = t(k);
-                else el.innerHTML = withEmail(t(k));
-            });
-            document.getElementById('pv-updated').textContent = t('updated') + LAST_UPDATED[lang];
-        }
-
-        function renderDelete() {
-            var map = {
-                'delTitle': 'del-title', 'delIntro': 'del-intro',
-                'delStepsH': 'del-steps-h',
-                'delStep1': 'del-step-1', 'delStep2': 'del-step-2', 'delStep3': 'del-step-3',
-                'del30d': 'del-30d',
-                'delWhatH': 'del-what-h',
-                'delWhat1': 'del-what-1', 'delWhat2': 'del-what-2',
-                'delWhat3': 'del-what-3', 'delWhat4': 'del-what-4',
-                'delKeptH': 'del-kept-h', 'delKeptP': 'del-kept-p',
-                'delNoappH': 'del-noapp-h', 'delNoappP': 'del-noapp-p'
-            };
-            Object.keys(map).forEach(function (k) {
-                document.getElementById(map[k]).innerHTML = withEmail(t(k));
-            });
-        }
-
-        // ═══════════════════════════════════════════════════════
-        //  Init
-        // ═══════════════════════════════════════════════════════
         render();
     </script>
 </body>
