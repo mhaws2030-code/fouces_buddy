@@ -417,7 +417,7 @@
         //  Config
         // ═══════════════════════════════════════════════════════
         var CONTACT_EMAIL = 'mh.data2020@gmail.com';
-        var LAST_UPDATED = { en: 'August 25, 2026', ar: '٢٥ أغسطس ٢٠٢٦' };
+        var LAST_UPDATED = { en: 'December 31, 2026', ar: '٣١ ديسمبر ٢٠٢٦' };
 
         var ICONS = {
             removed: '<svg class="icon icon-removed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>',
@@ -454,11 +454,13 @@
                         h: '2. Data We Collect',
                         p: ['We collect the minimum data needed to run the app:'],
                         list: [
-                            '<strong>Account data</strong> — username, email address, and a securely hashed password.',
-                            '<strong>App activity</strong> — focus sessions (duration, completion status), statistics, coins, XP, level, and owned companions.',
+                            '<strong>Account data</strong> — username, email address, and a securely hashed password. If you use Google sign-in, we receive your name (used to suggest a username), email address, and Google account identifier from Google, never your Google password.',
+                            '<strong>App activity</strong> — focus sessions (duration, completion status), statistics, coins, XP, level, owned companions, and room decorations.',
+                            '<strong>Friends and group focus</strong> — your friend code, friend list and requests, encouragements, focus rooms you join, and whether you are in the app or have left it during a group session.',
                             '<strong>Payment data</strong> — handled entirely by Stripe. We never see or store your full card details; we only store your subscription status and purchase records.',
-                            '<strong>Preferences</strong> — your preferred language (Arabic or English).',
-                            '<strong>Device data</strong> — basic information required to deliver local notifications on your device.'
+                            '<strong>Preferences</strong> — your language (Arabic or English), time zone, and notification choices.',
+                            '<strong>Notification token</strong> — an identifier of your device that lets us send push notifications to it.',
+                            '<strong>Usage statistics</strong> — through Google Analytics for Firebase: screens opened, sessions started or finished, purchases, device model, system version, app language, and approximate region. We do not attach your name, email, or account to them, and we do not use the advertising ID.'
                         ]
                     },
                     {
@@ -468,7 +470,10 @@
                             'Create and manage your account and sign you in.',
                             'Sync your focus sessions, statistics, coins, and companions across devices.',
                             'Process subscriptions and coin-pack purchases through Stripe.',
-                            'Send you local notifications about your focus sessions (with your permission).'
+                            'Show your friends your progress and let you focus together.',
+                            'Send you notifications, with your permission: the end of a session, reminders, friend activity, and new companions. You can turn off reminders and news in Settings.',
+                            'Email you a link when you ask to reset your password.',
+                            'Understand how the app is used so we can improve it. We do not show ads.'
                         ]
                     },
                     {
@@ -476,36 +481,50 @@
                         p: ['We do not sell your personal data. We share it only with:'],
                         list: [
                             '<strong>Stripe</strong> — payment processing. Card data goes directly to Stripe and is subject to Stripe\u2019s privacy policy.',
+                            '<strong>Google</strong> — Firebase delivers push notifications and provides the usage statistics, and Google sign-in verifies your account if you choose it. Subject to Google\u2019s privacy policy.',
+                            '<strong>Your friends in the app</strong> — they see your username, weekly focus minutes, streak, and whether you are focusing now. During a group session, room members also see whether you have left the app. They never see which other app you opened.',
                             '<strong>Hosting provider</strong> — our servers and database are hosted by a third-party infrastructure provider.'
                         ]
                     },
                     {
                         h: '5. Permissions',
-                        p: ['The app requests the notifications permission so it can alert you when a focus session ends. This is optional and can be revoked at any time from your device settings.']
+                        p: ['Notifications, usage access, and display over other apps are optional. The app asks for them only when needed, and you can revoke them at any time in your device settings. The app uses:'],
+                        list: [
+                            '<strong>Notifications</strong> — to alert you when a session ends and to remind you.',
+                            '<strong>Exact alarms</strong> — so the end of a session is announced on time.',
+                            '<strong>Usage access</strong> — only if you turn on app blocking or the usage report. During a focus session the app checks which app is open, to cover the ones you chose to block, and after the session it shows you which apps you opened and for how long.',
+                            '<strong>Display over other apps</strong> — to show the "back to focus" screen over an app you blocked, only during a session.',
+                            '<strong>Foreground services</strong> — to keep calm sounds playing and app blocking working while a session runs. A notification is shown the whole time, and both stop when the session ends.'
+                        ]
                     },
                     {
-                        h: '6. Data Retention & Deletion',
+                        h: '6. App Usage Information Stays on Your Device',
+                        p: ['The list of apps on your phone, the apps you choose to block, and which apps you opened during a session are processed only on your device. <strong>We do not send this information to our servers, share it with anyone, or use it for ads or analytics.</strong>',
+                            'App blocking works only during focus sessions that you start, and only on the apps you select.']
+                    },
+                    {
+                        h: '7. Data Retention & Deletion',
                         p: ['We keep your data while your account is active. When you request account deletion, the account is scheduled for deletion immediately and permanently removed after <strong>30 days</strong>. Signing back in during that window cancels the deletion.',
                             'Payment records may be retained where required by law or for legitimate business purposes.']
                     },
                     {
-                        h: '7. Security',
+                        h: '8. Security',
                         p: ['Passwords are stored hashed and never in plain text. All traffic between the app and our servers is encrypted (HTTPS), and API access uses short-lived JWT tokens.']
                     },
                     {
-                        h: '8. Children\u2019s Privacy',
+                        h: '9. Children\u2019s Privacy',
                         p: ['Rafiq is not directed at children under 13. We do not knowingly collect personal data from children. If you believe a child has created an account, contact us and we will delete it.']
                     },
                     {
-                        h: '9. Your Rights',
+                        h: '10. Your Rights',
                         p: ['You may access, correct, or delete your personal data at any time. You can request account deletion from within the app (<strong>Settings \u2192 Delete Account</strong>) or by contacting us by email.']
                     },
                     {
-                        h: '10. Changes to This Policy',
+                        h: '11. Changes to This Policy',
                         p: ['We may update this policy from time to time. Material changes will be announced in the app or on this page with a new effective date.']
                     },
                     {
-                        h: '11. Contact Us',
+                        h: '12. Contact Us',
                         p: ['For any privacy questions or requests, email us at {EMAIL}.']
                     }
                 ],
@@ -523,6 +542,8 @@
                 delWhat: [
                     'Your account, username, and email address.',
                     'All focus sessions, statistics, streaks, and history.',
+                    'Your friends, requests, and focus rooms.',
+                    'Your device\u2019s notification token and the link to your Google account.',
                     'Your coins, XP, level, and owned companions.'
                 ],
                 delWhatExtra: 'Your active subscriptions will be canceled.',
@@ -542,24 +563,26 @@
                 ftTagline: 'تطبيق تركيز بنظام بومودورو مع رفيق افتراضي يشجعك على الاستمرار.',
                 ftLegalH: 'قانوني',
                 ftContactH: 'تواصل',
-                ftCopy: '© ٢٠٢٦ فوكس بادي.',
+                ftCopy: '© ٢٠٢٦ رفيق.',
                 ftRights: 'جميع الحقوق محفوظة.',
 
                 pv: [
                     {
                         h: '١. مقدمة',
-                        p: ['فوكس بادي ("نحن") هو تطبيق تركيز بنظام بومودورو مع رفقاء افتراضيين، تم تطويره بواسطة فريق Rafiq. توضح هذه السياسة البيانات التي نجمعها وأسباب جمعها وكيف يمكنك التحكم فيها.',
+                        p: ['رفيق ("نحن") هو تطبيق تركيز بنظام بومودورو مع رفقاء افتراضيين، من تطوير فريق رفيق. توضح هذه السياسة البيانات التي نجمعها وأسباب جمعها وكيف يمكنك التحكم فيها.',
                             'باستخدامك التطبيق فأنت توافق على هذه السياسة.']
                     },
                     {
                         h: '٢. البيانات التي نجمعها',
                         p: ['نجمع الحد الأدنى من البيانات اللازمة لتشغيل التطبيق:'],
                         list: [
-                            '<strong>بيانات الحساب</strong> — اسم المستخدم والبريد الإلكتروني وكلمة مرور مشفَّرة بشكل آمن.',
-                            '<strong>نشاط التطبيق</strong> — جلسات التركيز (المدة وحالة الإكمال)، الإحصائيات، العملات، نقاط الخبرة، المستوى، والرفقاء المملوكين.',
+                            '<strong>بيانات الحساب</strong> — اسم المستخدم والبريد الإلكتروني وكلمة مرور مشفَّرة بشكل آمن. وإذا سجّلت الدخول باستخدام Google، نستلم من Google اسمك (لاقتراح اسم المستخدم) وبريدك الإلكتروني ومعرّف حسابك، ولا نطّلع أبدًا على كلمة مرور Google.',
+                            '<strong>نشاط التطبيق</strong> — جلسات التركيز (المدة وحالة الإكمال)، الإحصائيات، العملات، نقاط الخبرة، المستوى، الرفقاء المملوكين، وزينة الغرفة.',
+                            '<strong>الأصدقاء والتركيز الجماعي</strong> — رمز الصداقة الخاص بك، وقائمة أصدقائك وطلبات الصداقة، ورسائل التشجيع، وغرف التركيز التي تنضم إليها، وما إذا كنت داخل التطبيق أو خرجت منه أثناء الجلسة الجماعية.',
                             '<strong>بيانات الدفع</strong> — تتم إدارتها بالكامل عبر Stripe. لا نرى ولا نخزّن بيانات بطاقتك كاملة؛ نخزّن فقط حالة الاشتراك وسجلات الشراء.',
-                            '<strong>التفضيلات</strong> — لغتك المفضلة (العربية أو الإنجليزية).',
-                            '<strong>بيانات الجهاز</strong> — معلومات أساسية مطلوبة لإظهار الإشعارات المحلية على جهازك.'
+                            '<strong>التفضيلات</strong> — لغتك (العربية أو الإنجليزية)، ومنطقتك الزمنية، واختياراتك للإشعارات.',
+                            '<strong>رمز الإشعارات</strong> — معرّف لجهازك يتيح لنا إرسال الإشعارات إليه.',
+                            '<strong>إحصائيات الاستخدام</strong> — عبر Google Analytics for Firebase: الشاشات المفتوحة، والجلسات التي بدأت أو اكتملت، والمشتريات، وطراز الجهاز، وإصدار النظام، ولغة التطبيق، والمنطقة التقريبية. لا نربطها باسمك أو بريدك أو حسابك، ولا نستخدم المعرّف الإعلاني.'
                         ]
                     },
                     {
@@ -569,7 +592,10 @@
                             'إنشاء حسابك وإدارته وتسجيل دخولك.',
                             'مزامنة جلسات التركيز والإحصائيات والعملات والرفقاء عبر أجهزتك.',
                             'معالجة الاشتراكات وشراء حزم العملات عبر Stripe.',
-                            'إرسال إشعارات محلية عن جلسات التركيز (بعد إذنك).'
+                            'عرض تقدّمك لأصدقائك وتمكينكم من التركيز معًا.',
+                            'إرسال الإشعارات بعد إذنك: نهاية الجلسة، والتذكيرات، ونشاط الأصدقاء، والرفقاء الجدد. يمكنك إيقاف التذكيرات والأخبار من الإعدادات.',
+                            'إرسال رابط إلى بريدك عندما تطلب إعادة تعيين كلمة المرور.',
+                            'فهم طريقة استخدام التطبيق لتحسينه. لا نعرض أي إعلانات.'
                         ]
                     },
                     {
@@ -577,44 +603,58 @@
                         p: ['نحن لا نبيع بياناتك الشخصية. نشاركها فقط مع:'],
                         list: [
                             '<strong>Stripe</strong> — معالجة المدفوعات. بيانات البطاقة تذهب مباشرة إلى Stripe وتخضع لسياسة خصوصية Stripe.',
+                            '<strong>Google</strong> — توصل خدمة Firebase الإشعارات وتوفّر إحصائيات الاستخدام، ويتحقق تسجيل الدخول باستخدام Google من حسابك إذا اخترته. تخضع هذه الخدمات لسياسة خصوصية Google.',
+                            '<strong>أصدقاؤك في التطبيق</strong> — يرون اسم المستخدم، ودقائق تركيزك الأسبوعية، وأيامك المتتالية، وما إذا كنت تركز الآن. وأثناء الجلسة الجماعية يرى أعضاء الغرفة أيضًا ما إذا كنت قد خرجت من التطبيق، ولا يرون أبدًا أي تطبيق آخر فتحته.',
                             '<strong>مزود الاستضافة</strong> — خوادمنا وقاعدة بياناتنا مستضافة لدى جهة بنية تحتية خارجية.'
                         ]
                     },
                     {
                         h: '٥. الأذونات',
-                        p: ['يطلب التطبيق إذن الإشعارات لتنبيهك عند انتهاء جلسة التركيز. هذا الإذن اختياري ويمكن إلغاؤه في أي وقت من إعدادات جهازك.']
+                        p: ['أذونات الإشعارات والوصول إلى بيانات الاستخدام والظهور فوق التطبيقات اختيارية. يطلبها التطبيق عند الحاجة فقط، ويمكنك إلغاؤها في أي وقت من إعدادات جهازك. يستخدم التطبيق:'],
+                        list: [
+                            '<strong>الإشعارات</strong> — لتنبيهك عند انتهاء الجلسة وتذكيرك.',
+                            '<strong>المنبهات الدقيقة</strong> — ليصلك تنبيه نهاية الجلسة في موعده.',
+                            '<strong>الوصول إلى بيانات الاستخدام</strong> — فقط إذا فعّلت منع التطبيقات أو تقرير الاستخدام. أثناء جلسة التركيز يتحقق التطبيق من التطبيق المفتوح ليغطي ما اخترت منعه، وبعد الجلسة يعرض لك التطبيقات التي فتحتها ومدة كل منها.',
+                            '<strong>الظهور فوق التطبيقات</strong> — لإظهار شاشة «العودة إلى التركيز» فوق التطبيق الذي منعته، أثناء الجلسة فقط.',
+                            '<strong>الخدمات التي تعمل في المقدّمة</strong> — لاستمرار الأصوات الهادئة ومنع التطبيقات طوال الجلسة. يظهر إشعار طوال فترة عملها، وتتوقف عند انتهاء الجلسة.'
+                        ]
                     },
                     {
-                        h: '٦. الاحتفاظ بالبيانات وحذفها',
+                        h: '٦. معلومات استخدام التطبيقات تبقى على جهازك',
+                        p: ['قائمة التطبيقات على هاتفك، والتطبيقات التي تختار منعها، وما فتحته أثناء الجلسة، كلها تُعالَج على جهازك فقط. <strong>لا نرسل هذه المعلومات إلى خوادمنا، ولا نشاركها مع أي جهة، ولا نستخدمها في الإعلانات أو الإحصائيات.</strong>',
+                            'يعمل منع التطبيقات فقط أثناء جلسات التركيز التي تبدأها بنفسك، وعلى التطبيقات التي تختارها فقط.']
+                    },
+                    {
+                        h: '٧. الاحتفاظ بالبيانات وحذفها',
                         p: ['نحتفظ ببياناتك طوال فترة نشاط حسابك. عند طلب حذف الحساب، يُجدول الحساب للحذف فورًا ويُحذف نهائيًا بعد <strong>٣٠ يومًا</strong>. تسجيل الدخول مرة أخرى خلال هذه الفترة يُلغي الحذف.',
                             'قد تُحفظ سجلات الدفع إذا كانت القوانين تقتضي ذلك أو لأغراض العمل المشروعة.']
                     },
                     {
-                        h: '٧. الأمان',
+                        h: '٨. الأمان',
                         p: ['تُخزَّن كلمات المرور مشفَّرة (Hash) وليس كنص صريح. جميع البيانات بين التطبيق وخوادمنا مشفَّرة (HTTPS)، ويتم الوصول إلى الواجهات البرمجية عبر رموز JWT قصيرة العمر.']
                     },
                     {
-                        h: '٨. خصوصية الأطفال',
-                        p: ['فوكس بادي غير موجه للأطفال دون ١٣ عامًا. لا نجمع عن علم بيانات شخصية من الأطفال. إذا كنت تعتقد أن طفلًا أنشأ حسابًا، فتواصل معنا وسنحذفه.']
+                        h: '٩. خصوصية الأطفال',
+                        p: ['رفيق غير موجه للأطفال دون ١٣ عامًا. لا نجمع عن علم بيانات شخصية من الأطفال. إذا كنت تعتقد أن طفلًا أنشأ حسابًا، فتواصل معنا وسنحذفه.']
                     },
                     {
-                        h: '٩. حقوقك',
+                        h: '١٠. حقوقك',
                         p: ['يمكنك الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها في أي وقت. يمكنك طلب حذف الحساب من داخل التطبيق (<strong>الإعدادات ← حذف الحساب</strong>) أو عبر التواصل معنا بالبريد الإلكتروني.']
                     },
                     {
-                        h: '١٠. التغييرات على هذه السياسة',
+                        h: '١١. التغييرات على هذه السياسة',
                         p: ['قد نقوم بتحديث هذه السياسة من وقت لآخر. سيتم الإعلان عن التغييرات الجوهرية داخل التطبيق أو على هذه الصفحة مع تحديث تاريخ السريان.']
                     },
                     {
-                        h: '١١. تواصل معنا',
+                        h: '١٢. تواصل معنا',
                         p: ['لأي أسئلة أو طلبات تتعلق بالخصوصية، راسلنا على {EMAIL}.']
                     }
                 ],
 
-                delIntro: 'لأمانك، يتم طلب حذف الحساب من داخل تطبيق فوكس بادي. يُجدول الحساب للحذف ويُحذف نهائيًا بعد ٣٠ يومًا.',
+                delIntro: 'لأمانك، يتم طلب حذف الحساب من داخل تطبيق رفيق. يُجدول الحساب للحذف ويُحذف نهائيًا بعد ٣٠ يومًا.',
                 delStepsH: 'كيف تحذف حسابك',
                 delSteps: [
-                    'افتح تطبيق <strong>فوكس بادي</strong> وسجّل الدخول.',
+                    'افتح تطبيق <strong>رفيق</strong> وسجّل الدخول.',
                     'انتقل إلى تبويب <strong>الإعدادات</strong>.',
                     'اضغط <strong>\u201Cحذف الحساب\u201D</strong> ثم أكّد.'
                 ],
@@ -622,7 +662,9 @@
                 delWhatH: 'ما يتم حذفه',
                 delWhat: [
                     'حسابك واسم المستخدم وبريدك الإلكتروني.',
-                    'جميع جلسات التركيز والإحصائيات والسلاسل الزمنية والسجل.',
+                    'جميع جلسات التركيز والإحصائيات والأيام المتتالية والسجل.',
+                    'أصدقاؤك وطلبات الصداقة وغرف التركيز.',
+                    'رمز إشعارات جهازك وربط حساب Google.',
                     'عملاتك ونقاط خبرتك ومستواك ورفقاءك المملوكين.'
                 ],
                 delWhatExtra: 'سيتم إلغاء اشتراكاتك النشطة.',
