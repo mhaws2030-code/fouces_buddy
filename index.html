@@ -417,7 +417,7 @@
         //  Config
         // ═══════════════════════════════════════════════════════
         var CONTACT_EMAIL = 'mh.data2020@gmail.com';
-        var LAST_UPDATED = { en: 'December 31, 2026', ar: '٣١ ديسمبر ٢٠٢٦' };
+        var LAST_UPDATED = { en: 'January 2, 2027', ar: '٢ يناير ٢٠٢٧' };
 
         var ICONS = {
             removed: '<svg class="icon icon-removed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>',
@@ -459,7 +459,8 @@
                             '<strong>Friends and group focus</strong> — your friend code, friend list and requests, encouragements, focus rooms you join, and whether you are in the app or have left it during a group session.',
                             '<strong>Payment data</strong> — handled entirely by Stripe. We never see or store your full card details; we only store your subscription status and purchase records.',
                             '<strong>Preferences</strong> — your language (Arabic or English), time zone, and notification choices.',
-                            '<strong>Notification token</strong> — an identifier of your device that lets us send push notifications to it.',
+                            '<strong>Notification token</strong> — an identifier of your device that lets us send push notifications to it. We keep the phone\u2019s model and Android version with it in your account, which helps us solve problems.',
+                            '<strong>Feedback you send</strong> — the opinions, suggestions, and problem reports you write in the app, with the app version, phone model, and Android version.',
                             '<strong>Usage statistics</strong> — through Google Analytics for Firebase: screens opened, sessions started or finished, purchases, device model, system version, app language, and approximate region. We do not attach your name, email, or account to them, and we do not use the advertising ID.'
                         ]
                     },
@@ -535,6 +536,7 @@
                 delSteps: [
                     'Open the <strong>Rafiq</strong> app and sign in.',
                     'Go to the <strong>Settings</strong> tab.',
+                    'Tap your name at the top to open your <strong>Profile</strong>.',
                     'Tap <strong>\u201CDelete Account\u201D</strong> and confirm.'
                 ],
                 del30d: '<strong>30-day grace period.</strong> Your account is scheduled for deletion immediately and will be permanently deleted after 30 days. Changed your mind? Just sign back in within 30 days to cancel the deletion.',
@@ -544,7 +546,8 @@
                     'All focus sessions, statistics, streaks, and history.',
                     'Your friends, requests, and focus rooms.',
                     'Your device\u2019s notification token and the link to your Google account.',
-                    'Your coins, XP, level, and owned companions.'
+                    'Your coins, XP, level, and owned companions.',
+                    'The feedback you sent us.'
                 ],
                 delWhatExtra: 'Your active subscriptions will be canceled.',
                 delKeptH: 'What we retain',
@@ -581,7 +584,8 @@
                             '<strong>الأصدقاء والتركيز الجماعي</strong> — رمز الصداقة الخاص بك، وقائمة أصدقائك وطلبات الصداقة، ورسائل التشجيع، وغرف التركيز التي تنضم إليها، وما إذا كنت داخل التطبيق أو خرجت منه أثناء الجلسة الجماعية.',
                             '<strong>بيانات الدفع</strong> — تتم إدارتها بالكامل عبر Stripe. لا نرى ولا نخزّن بيانات بطاقتك كاملة؛ نخزّن فقط حالة الاشتراك وسجلات الشراء.',
                             '<strong>التفضيلات</strong> — لغتك (العربية أو الإنجليزية)، ومنطقتك الزمنية، واختياراتك للإشعارات.',
-                            '<strong>رمز الإشعارات</strong> — معرّف لجهازك يتيح لنا إرسال الإشعارات إليه.',
+                            '<strong>رمز الإشعارات</strong> — معرّف لجهازك يتيح لنا إرسال الإشعارات إليه. نحفظ معه في حسابك طراز الهاتف وإصدار Android، مما يساعدنا على حل المشكلات.',
+                            '<strong>ما ترسله إلينا</strong> — الآراء والاقتراحات والمشاكل التي تكتبها في التطبيق، مع إصدار التطبيق وطراز الهاتف وإصدار Android.',
                             '<strong>إحصائيات الاستخدام</strong> — عبر Google Analytics for Firebase: الشاشات المفتوحة، والجلسات التي بدأت أو اكتملت، والمشتريات، وطراز الجهاز، وإصدار النظام، ولغة التطبيق، والمنطقة التقريبية. لا نربطها باسمك أو بريدك أو حسابك، ولا نستخدم المعرّف الإعلاني.'
                         ]
                     },
@@ -656,6 +660,7 @@
                 delSteps: [
                     'افتح تطبيق <strong>رفيق</strong> وسجّل الدخول.',
                     'انتقل إلى تبويب <strong>الإعدادات</strong>.',
+                    'اضغط على اسمك في الأعلى لفتح <strong>الملف الشخصي</strong>.',
                     'اضغط <strong>\u201Cحذف الحساب\u201D</strong> ثم أكّد.'
                 ],
                 del30d: '<strong>فترة سماح ٣٠ يومًا.</strong> يُجدول حسابك للحذف فورًا وسيُحذف نهائيًا بعد ٣٠ يومًا. غيّرت رأيك؟ سجّل الدخول مرة أخرى خلال ٣٠ يومًا لإلغاء الحذف.',
@@ -665,7 +670,8 @@
                     'جميع جلسات التركيز والإحصائيات والأيام المتتالية والسجل.',
                     'أصدقاؤك وطلبات الصداقة وغرف التركيز.',
                     'رمز إشعارات جهازك وربط حساب Google.',
-                    'عملاتك ونقاط خبرتك ومستواك ورفقاءك المملوكين.'
+                    'عملاتك ونقاط خبرتك ومستواك ورفقاءك المملوكين.',
+                    'الآراء والمشاكل التي أرسلتها إلينا.'
                 ],
                 delWhatExtra: 'سيتم إلغاء اشتراكاتك النشطة.',
                 delKeptH: 'ما نحتفظ به',
